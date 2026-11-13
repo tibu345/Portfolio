@@ -1,8 +1,8 @@
 import { AnimatePresence, motion } from 'motion/react';
-import { Menu, Terminal, X } from 'lucide-react';
+import { Linkedin, Menu, Terminal, X } from 'lucide-react';
 import { useEffect, useRef, useState } from 'react';
 import { Button, ButtonLink } from '@/components/ui/Button';
-import { NAV_ITEMS, PROFILE, RESUME_URL, SOCIAL_LINKS } from '@/data/profile';
+import { LINKEDIN_URL, NAV_ITEMS, PROFILE, SOCIAL_LINKS } from '@/data/profile';
 import { useActiveSection } from '@/hooks/useActiveSection';
 import { useMediaQuery } from '@/hooks/useMediaQuery';
 import { useScrolled } from '@/hooks/useScrolled';
@@ -87,11 +87,12 @@ export default function Navbar() {
           </ul>
 
           <div className="flex items-center gap-2">
-            <ButtonLink href={RESUME_URL} target="_blank" rel="noreferrer" size="sm"
+            <ButtonLink href={LINKEDIN_URL} target="_blank" rel="noreferrer" size="sm"
               className={cn('hidden h-10 sm:inline-flex', isOpen && 'invisible')}
               tabIndex={isOpen ? -1 : undefined}
             >
-              Resume
+              <Linkedin size={14} aria-hidden />
+              LinkedIn
             </ButtonLink>
             <Button
               ref={toggleRef}
@@ -156,8 +157,8 @@ export default function Navbar() {
                     </ButtonLink>
                   ))}
                 </div>
-                <ButtonLink href={RESUME_URL} target="_blank" rel="noreferrer" size="lg" className="w-full">
-                  Resume
+                <ButtonLink href="#contact" onClick={() => setIsOpen(false)} size="lg" className="w-full">
+                  Get in touch
                 </ButtonLink>
               </div>
             </motion.div>

@@ -1,10 +1,12 @@
 import { motion } from 'motion/react';
 import { Calendar, CheckCircle2, MapPin, Zap, type LucideIcon } from 'lucide-react';
+import Picture from '@/components/ui/Picture';
 import Section from '@/components/ui/Section';
 import SectionHeader from '@/components/ui/SectionHeader';
 import { PROFILE } from '@/data/profile';
+import { WORKING_STYLE } from '@/data/skills';
 import { fadeUp, inViewOnce, staggerContainer } from '@/lib/motion';
-import profileImg from '@/assets/profile.jpeg';
+import profileImg from '@/assets/profile.jpeg?portrait';
 
 const FACTS: { label: string; value: string; icon: LucideIcon }[] = [
   { label: 'Location', value: PROFILE.location, icon: MapPin },
@@ -33,13 +35,10 @@ export default function About() {
         className="mx-auto grid max-w-6xl gap-3 sm:gap-4 md:grid-cols-2"
       >
         <motion.figure variants={fadeUp} className="card group overflow-hidden p-2 md:row-span-2">
-          <img
-            src={profileImg}
+          <Picture
+            picture={profileImg}
+            sizes="(min-width: 768px) 36rem, 100vw"
             alt={`Portrait of ${PROFILE.name}`}
-            width={800}
-            height={1000}
-            loading="lazy"
-            decoding="async"
             className="aspect-[4/5] w-full rounded-[1.25rem] object-cover transition duration-700 sm:aspect-video md:aspect-auto md:h-full md:max-h-[36rem] pointer-fine:grayscale pointer-fine:group-hover:grayscale-0"
           />
         </motion.figure>
@@ -50,6 +49,11 @@ export default function About() {
             <span className="text-foreground">machine learning</span>, and robust software design. I enjoy translating technical
             complexity into reliable, well-structured solutions that teams can build on — especially when serving community needs
             through technology.
+          </p>
+          <p className="mt-4 text-pretty leading-relaxed text-muted-foreground lg:text-lg">
+            I am looking for engineering roles where I can contribute across{' '}
+            <span className="text-foreground">backend development</span>, infrastructure-minded problem solving, and technically
+            rigorous product work.
           </p>
         </motion.div>
 
@@ -71,16 +75,24 @@ export default function About() {
         </ul>
       </motion.div>
 
-      <motion.blockquote
-        variants={fadeUp}
+      <motion.ul
+        variants={staggerContainer}
         initial="hidden"
         whileInView="visible"
         viewport={inViewOnce}
-        className="card mx-auto mt-3 max-w-6xl border-primary/15 bg-primary/[0.04] p-5 font-serif text-lg italic leading-relaxed text-foreground/80 sm:mt-4 sm:p-7 sm:text-xl lg:text-2xl"
+        aria-label="How I work"
+        className="mx-auto mt-3 grid max-w-6xl gap-3 sm:mt-4 sm:gap-4 md:grid-cols-3"
       >
-        “I am looking for engineering roles where I can contribute across backend development, infrastructure-minded
-        problem solving, technically rigorous product work, and community-oriented technology initiatives.”
-      </motion.blockquote>
+        {WORKING_STYLE.map(({ title, description }, i) => (
+          <motion.li key={title} variants={fadeUp} className="card p-5 sm:p-7">
+            <p aria-hidden className="mb-3 font-mono text-xs text-primary">
+              {String(i + 1).padStart(2, '0')}
+            </p>
+            <h3 className="font-semibold sm:text-lg">{title}</h3>
+            <p className="mt-2 text-sm leading-relaxed text-muted-foreground">{description}</p>
+          </motion.li>
+        ))}
+      </motion.ul>
     </Section>
   );
 }

@@ -1,102 +1,134 @@
-import type { Project } from '@/types';
+import { Cog, ShoppingBag, Sun } from 'lucide-react';
+import type { Project, ProjectCategory } from '@/types';
 
-import cedarsImg from '@/assets/cedars.png';
-import docucaptionImg from '@/assets/Docucaption.png';
-import headerImg from '@/assets/header.png';
-import istidlalImg from '@/assets/istidlal-v2.png';
-import kernelImg from '@/assets/kernel.png';
-import samLibrariesImg from '@/assets/sam-libraries.png';
-import wasteProjectImg from '@/assets/waste-project.png';
+import cedarsImg from '@/assets/cedars.png?cover';
+import docucaptionImg from '@/assets/Docucaption.png?cover';
+import headerImg from '@/assets/header.png?cover';
+import istidlalImg from '@/assets/istidlal-v2.png?cover';
+import kernelImg from '@/assets/kernel.png?cover';
+import samLibrariesImg from '@/assets/sam-libraries.png?cover';
+import wasteProjectImg from '@/assets/waste-project.png?cover';
 
+export const PROJECT_CATEGORIES: { id: ProjectCategory; label: string }[] = [
+  { id: 'software', label: 'Software' },
+  { id: 'ml', label: 'ML' },
+  { id: 'hardware', label: 'Hardware' },
+];
+
+/**
+ * Shown as large case studies.
+ * TODO(sami): each of these would land harder with one measured result in `impact`
+ * (e.g. detection accuracy, documents processed, time saved). Add real numbers only.
+ */
 export const FEATURED_PROJECTS: Project[] = [
   {
-    title: 'Cedar Heights',
+    title: 'Smart Waste Monitoring System',
+    tagline: 'Computer vision that checks whether municipal waste was actually collected.',
     description:
-      'Premium React, Vite, and Tailwind real estate landing page concept for construction and property development pitches. Presents residences, location value, amenities, galleries, inquiries, and site visit booking in a polished single-page experience.',
-    tags: ['React', 'Vite', 'Tailwind', 'Real Estate'],
-    image: cedarsImg,
-    demo: 'https://tibu345.github.io/cedar-heights/',
-    impact: 'Created a high-end property development website concept for presenting residential projects and capturing buyer inquiries.',
+      'A computer vision pipeline that uses YOLO to detect garbage trucks and waste bags, combined with sensor data to optimise municipal collection routes and reduce illegal dumping.',
+    category: 'ml',
+    tags: ['Computer Vision', 'YOLO', 'Analytics', 'Sensors'],
+    image: wasteProjectImg,
+    highlights: [
+      'YOLO-based detection of garbage trucks and waste bags',
+      'Sensor data integrated to optimise collection routes',
+      'Real-time event detection workflow for monitoring accumulation',
+    ],
+    impact: 'Proposed a system to verify garbage collection events and monitor waste accumulation in real time.',
   },
   {
     title: 'Docucaption',
+    tagline: 'Captions and cross-references for Word documents, without the manual work.',
     description:
-      'Word document automation platform for academic and professional writing. Detects figures and tables in DOCX files, generates editable captions, and exports corrected Word documents with native Microsoft Word fields.',
+      'A Word document automation platform for academic and professional writing. It finds the figures and tables in a DOCX file, generates captions you can edit, and exports a corrected document.',
+    category: 'software',
     tags: ['Word Automation', 'DOCX', 'Academic Tool', 'Productivity'],
     image: docucaptionImg,
     demo: 'https://tibu345.github.io/DocuCaption-Pro/',
+    highlights: [
+      'Detects figures and tables inside DOCX files',
+      'Generates editable captions',
+      'Exports with native Microsoft Word fields, so numbering keeps working',
+    ],
     impact: 'Automated the tedious process of captioning and cross-referencing in academic and professional documents.',
   },
   {
-    title: 'Smart Waste Monitoring System',
+    title: 'Simple Mini-Kernel Simulator',
+    tagline: 'Operating-system internals you can watch run.',
     description:
-      'A computer vision pipeline using YOLO to detect garbage trucks and waste bags. Integrates sensor data to optimize municipal collection routes and reduce illegal dumping.',
-    tags: ['Computer Vision', 'YOLO', 'Analytics', 'Sensors'],
-    image: wasteProjectImg,
-    impact: 'Proposed a system to verify garbage collection events and monitor waste accumulation through real-time event detection workflows.',
+      'A kernel simulator that models process management, CPU scheduling, and memory behaviour, with a teaching-oriented CLI and GUI for visualising what the OS is doing.',
+    category: 'software',
+    tags: ['C', 'Python', 'PyQt', 'ctypes'],
+    image: kernelImg,
+    github: 'https://github.com/tibu345/OSproj',
+    highlights: [
+      'FCFS, Round Robin, and Priority scheduling',
+      'Process management and memory behaviour modelling',
+      'CLI and GUI built for teaching',
+    ],
+    impact: 'Implemented FCFS, Round Robin, and Priority scheduling with memory management.',
   },
+];
+
+export const MORE_PROJECTS: Project[] = [
   {
     title: 'Food Delivery User Behavior Prediction',
     description:
-      'ML pipeline estimating order completion based on session behavior and promotions. Feature engineering and model tuning within a competitive data science environment.',
+      'ML pipeline estimating order completion from session behaviour and promotions, built in a competitive data science setting. Models tuned with ROC-AUC, cross-validation, and hyperparameter search.',
+    category: 'ml',
     tags: ['Python', 'Machine Learning', 'Feature Engineering', 'EDA'],
     image: headerImg,
     github: 'https://github.com/tibu345/AUC-hunters',
-    impact: 'Trained multiple classification models and optimized performance using ROC-AUC, cross-validation, and hyperparameter tuning.',
   },
   {
     title: 'ISTIDLAL',
     description:
-      'Educational platform for science and tech discovery. Transforms curated YouTube content into structured topic exploration with deterministic learning paths for students.',
+      'Educational platform for science and tech discovery. Turns curated YouTube content into structured topics with deterministic learning paths for students.',
+    category: 'software',
     tags: ['Next.js', 'TypeScript', 'Prisma', 'SQLite'],
     image: istidlalImg,
     github: 'https://github.com/tibu345/ISTIDLAL',
-    impact: 'Designed a topic-first experience with curated collections and deterministic learning paths.',
-  },
-  {
-    title: 'Simple Mini-Kernel Simulator',
-    description:
-      'Kernel simulator modeling process management, CPU scheduling, and memory behavior. Features a teaching-oriented CLI and GUI for visualizing OS internals.',
-    tags: ['C', 'Python', 'PyQt', 'ctypes'],
-    image: kernelImg,
-    github: 'https://github.com/tibu345/OSproj',
-    impact: 'Implemented FCFS, Round Robin, and Priority scheduling with memory management.',
   },
   {
     title: 'SAM-Libraries',
     description:
-      'Database-driven management platform for inventory and transactions. Uses FastAPI and Angular to provide a responsive administrative interface for large-scale cataloging.',
+      'Database-driven platform for managing inventory and transactions, with FastAPI backend services behind an Angular administrative interface.',
+    category: 'software',
     tags: ['FastAPI', 'Python', 'MySQL', 'Angular'],
     image: samLibrariesImg,
     github: 'https://github.com/tibu345/SAM-Libraries-',
-    impact: 'Implemented backend services with FastAPI and integrated with Angular frontend.',
+  },
+  {
+    title: 'Cedar Heights',
+    description:
+      'Real estate landing page concept for property development pitches: residences, location, amenities, galleries, inquiries, and site visit booking in a single page.',
+    category: 'software',
+    tags: ['React', 'Vite', 'Tailwind'],
+    image: cedarsImg,
+    demo: 'https://tibu345.github.io/cedar-heights/',
   },
   {
     title: '961-STORE',
-    description:
-      'Collaborative e-commerce platform focused on smooth user flows and iterative delivery. Supported end-to-end shopping workflows and improved usability in team settings.',
+    description: 'Collaborative e-commerce platform supporting end-to-end shopping workflows, delivered iteratively as a team.',
+    category: 'software',
     tags: ['React', 'Node.js', 'MongoDB', 'JavaScript'],
-    image: 'https://images.unsplash.com/photo-1607082348824-0a96f2a4b9da?auto=format&fit=crop&q=80&w=800&h=450',
+    icon: ShoppingBag,
     github: 'https://github.com/tibu345/961Store',
-    impact: 'Supported end-to-end shopping workflows and improved usability in a collaborative setup.',
   },
-];
-
-export const OTHER_PROJECTS: Project[] = [
   {
     title: 'Car Transmission System',
     description:
-      'Designed and simulated a transmission control system to apply sequential logic, state-driven design, and verification practices.',
+      'Transmission control system designed and simulated with state-machine driven control, applying sequential logic and verification practices.',
+    category: 'hardware',
     tags: ['Verilog', 'Digital Logic', 'Simulation'],
-    image: 'https://images.unsplash.com/photo-1504222490345-c075b6008014?auto=format&fit=crop&q=80&w=600&h=600',
-    impact: 'Modeled combinational and sequential logic behavior using state-machine driven control.',
+    icon: Cog,
   },
   {
     title: 'Solar Panel Tracker',
     description:
-      'Built an automated tracking system that adjusts panel orientation using sensors, actuator control, and closed-loop logic.',
+      'Automated tracker that adjusts panel orientation using light sensors, actuator control, and closed-loop logic.',
+    category: 'hardware',
     tags: ['Electronics', 'Control Systems', 'Sensors'],
-    image: 'https://images.unsplash.com/photo-1508514177221-188b1cf16e9d?auto=format&fit=crop&q=80&w=600&h=600',
-    impact: 'Integrated sensing inputs for light-aware positioning and efficiency-oriented feedback.',
+    icon: Sun,
   },
 ];

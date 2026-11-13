@@ -4,14 +4,13 @@ import CustomCursor from '@/components/layout/CustomCursor';
 import Footer from '@/components/layout/Footer';
 import Navbar from '@/components/layout/Navbar';
 import ScrollProgress from '@/components/layout/ScrollProgress';
+import Scene from '@/components/three/Scene';
 import About from '@/components/sections/About';
 import Contact from '@/components/sections/Contact';
 import Experience from '@/components/sections/Experience';
 import Hero from '@/components/sections/Hero';
-import OtherProjects from '@/components/sections/OtherProjects';
 import Projects from '@/components/sections/Projects';
 import Skills from '@/components/sections/Skills';
-import Strengths from '@/components/sections/Strengths';
 
 export default function App() {
   return (
@@ -22,6 +21,7 @@ export default function App() {
       >
         Skip to content
       </a>
+      <Scene />
       <ScrollProgress />
       <CustomCursor />
       <Navbar />
@@ -31,9 +31,7 @@ export default function App() {
         <About />
         <Skills />
         <Projects />
-        <OtherProjects />
         <Experience />
-        <Strengths />
         <Contact />
       </main>
 

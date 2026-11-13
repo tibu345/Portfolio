@@ -1,10 +1,19 @@
 import type { LucideIcon } from 'lucide-react';
 
+export type ProjectCategory = 'software' | 'ml' | 'hardware';
+
 export interface Project {
   title: string;
+  /** One-line pitch shown under the title of featured projects */
+  tagline?: string;
   description: string;
+  category: ProjectCategory;
   tags: string[];
-  image: string;
+  /** Screenshot. Projects without one get a generated cover with `icon`. */
+  image?: ResponsiveImage;
+  icon?: LucideIcon;
+  /** What was built, as short points. Only shown for featured projects. */
+  highlights?: string[];
   /** Source code repository */
   github?: string;
   /** Live deployment */
@@ -37,15 +46,8 @@ export interface Language {
   score: number;
 }
 
-export interface Strength {
+export interface WorkingStyle {
   title: string;
-  description: string;
-  points: string[];
-}
-
-export interface Service {
-  title: string;
-  icon: LucideIcon;
   description: string;
 }
 

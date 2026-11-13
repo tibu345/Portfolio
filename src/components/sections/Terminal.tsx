@@ -8,12 +8,19 @@ const COMMANDS = [
   { cmd: 'interests', output: '["IT Systems", "Machine Learning", "Software Design", "Community Tech"]' },
   { cmd: 'status', output: 'Building production-minded software with systems depth.' },
   { cmd: 'contact', output: PROFILE.email },
+  { cmd: './generate --shape sphere', output: 'Compiling particles… done. Sphere online.' },
 ];
 
-const TYPE_MS = 55;
-const PAUSE_MS = 700;
+const TYPE_MS = 38;
+const PAUSE_MS = 420;
 
-export default function Terminal() {
+interface TerminalProps {
+  id?: string;
+  /** Called with true when the last command has run, and with false when the run restarts. */
+  onFinishedChange?: (finished: boolean) => void;
+}
+
+export default function Terminal({ id, onFinishedChange }: TerminalProps) {
   const reduceMotion = useReducedMotion();
   const [step, setStep] = useState(0); // number of completed commands
   const [typed, setTyped] = useState('');
@@ -47,6 +54,11 @@ export default function Terminal() {
     scrollRef.current?.scrollTo({ top: scrollRef.current.scrollHeight });
   }, [step, typed]);
 
+  const finished = step >= COMMANDS.length;
+  useEffect(() => {
+    onFinishedChange?.(finished);
+  }, [finished, onFinishedChange]);
+
   const restart = () => {
     setStep(0);
     setTyped('');
@@ -54,7 +66,7 @@ export default function Terminal() {
   };
 
   return (
-    <div className="group/terminal mx-auto w-full max-w-2xl overflow-hidden rounded-2xl border border-border bg-surface/70 text-left shadow-2xl shadow-black/50 backdrop-blur-xl">
+    <div id={id} className="group/terminal w-full overflow-hidden rounded-2xl border border-border bg-surface/85 text-left shadow-2xl shadow-black/50 backdrop-blur-xl">
       <div className="flex items-center justify-between gap-3 border-b border-border bg-white/[0.03] py-2 pl-4 pr-2 sm:pl-5">
         <div className="flex shrink-0 gap-1.5 sm:gap-2" aria-hidden>
           <span className="size-3 rounded-full bg-red-500/50" />

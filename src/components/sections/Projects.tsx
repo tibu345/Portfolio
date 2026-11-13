@@ -1,104 +1,92 @@
-import { ArrowLeft, ArrowRight } from 'lucide-react';
-import { useEffect, useRef, useState } from 'react';
-import { Button } from '@/components/ui/Button';
+import { AnimatePresence, motion } from 'motion/react';
+import { useState } from 'react';
 import Reveal from '@/components/ui/Reveal';
 import Section from '@/components/ui/Section';
 import SectionHeader from '@/components/ui/SectionHeader';
-import { FEATURED_PROJECTS } from '@/data/projects';
+import TiltCard from '@/components/ui/TiltCard';
+import { FEATURED_PROJECTS, MORE_PROJECTS, PROJECT_CATEGORIES } from '@/data/projects';
 import { cn } from '@/lib/utils';
+import type { ProjectCategory } from '@/types';
+import FeaturedProject from './FeaturedProject';
 import ProjectCard from './ProjectCard';
 
+type Filter = ProjectCategory | 'all';
+
+const FILTERS: { id: Filter; label: string }[] = [{ id: 'all', label: 'All' }, ...PROJECT_CATEGORIES];
+
 export default function Projects() {
-  const trackRef = useRef<HTMLUListElement>(null);
-  const [active, setActive] = useState(0);
-  const [atStart, setAtStart] = useState(true);
-  const [atEnd, setAtEnd] = useState(false);
-
-  // Track which card is snapped at the left edge and whether we can scroll further.
-  useEffect(() => {
-    const track = trackRef.current;
-    if (!track) return;
-
-    const update = () => {
-      const first = track.children[0] as HTMLElement | undefined;
-      const step = first ? first.offsetWidth + parseFloat(getComputedStyle(track).columnGap || '0') : 1;
-      setActive(Math.round(track.scrollLeft / step));
-      setAtStart(track.scrollLeft <= 4);
-      setAtEnd(track.scrollLeft + track.clientWidth >= track.scrollWidth - 4);
-    };
-
-    update();
-    track.addEventListener('scroll', update, { passive: true });
-    window.addEventListener('resize', update);
-    return () => {
-      track.removeEventListener('scroll', update);
-      window.removeEventListener('resize', update);
-    };
-  }, []);
-
-  const scrollToCard = (index: number) => {
-    const card = trackRef.current?.children[index] as HTMLElement | undefined;
-    trackRef.current?.scrollTo({ left: card?.offsetLeft ?? 0 });
-  };
-
-  const scrollByPage = (direction: 1 | -1) => {
-    const track = trackRef.current;
-    track?.scrollBy({ left: direction * track.clientWidth * 0.9 });
-  };
+  const [filter, setFilter] = useState<Filter>('all');
+  const visible = MORE_PROJECTS.filter((project) => filter === 'all' || project.category === filter);
 
   return (
-    <Section id="projects" tone="raised" className="overflow-hidden">
-      <SectionHeader eyebrow="Selected work" title="Featured projects" />
+    <Section id="projects">
+      <SectionHeader
+        eyebrow="Selected work"
+        title="Featured projects"
+        description="Three I would walk you through in an interview, then everything else."
+      />
 
-      <Reveal className="mx-auto max-w-7xl 2xl:max-w-[96rem]">
-        <ul
-          ref={trackRef}
-          aria-label="Featured projects"
-          className="no-scrollbar relative -mx-4 flex snap-x snap-mandatory scroll-px-4 gap-4 overflow-x-auto overscroll-x-contain scroll-smooth px-4 pb-4 pt-2 motion-reduce:scroll-auto sm:-mx-6 sm:scroll-px-6 sm:px-6 md:gap-6"
-        >
-          {FEATURED_PROJECTS.map((project) => (
-            <li key={project.title} className="w-[86%] max-w-[26rem] shrink-0 snap-start sm:w-[calc((100%-1rem)/2)] sm:max-w-none md:w-[calc((100%-1.5rem)/2)] lg:w-[calc((100%-3rem)/3)] 2xl:w-[calc((100%-4.5rem)/4)]">
-              <ProjectCard project={project} />
-            </li>
-          ))}
-        </ul>
+      <div className="mx-auto max-w-6xl space-y-16 sm:space-y-24 lg:space-y-32">
+        {FEATURED_PROJECTS.map((project, i) => (
+          <FeaturedProject key={project.title} project={project} index={i} />
+        ))}
+      </div>
 
-        <div className="mt-6 flex items-center justify-between gap-4 sm:mt-8">
-          {/* Narrow phones: a compact counter instead of dots. */}
-          <p className="font-mono text-sm text-muted-foreground sm:hidden" aria-live="polite">
-            <span className="text-foreground">{active + 1}</span> / {FEATURED_PROJECTS.length}
-          </p>
+      <div className="mx-auto mt-20 max-w-6xl sm:mt-28 lg:mt-36">
+        <Reveal className="mb-8 flex flex-wrap items-end justify-between gap-x-8 gap-y-5 sm:mb-10">
+          <div>
+            <p className="eyebrow mb-2">Archive</p>
+            <h3 className="text-2xl font-bold tracking-tight sm:text-3xl">More projects</h3>
+          </div>
 
-          <div className="-ml-[7px] hidden min-w-0 flex-wrap items-center sm:flex" role="group" aria-label="Choose project">
-            {FEATURED_PROJECTS.map((project, i) => (
-              <button
-                key={project.title}
-                type="button"
-                onClick={() => scrollToCard(i)}
-                aria-label={`Go to ${project.title}`}
-                aria-current={active === i ? 'true' : undefined}
-                className="group/dot flex h-8 items-center px-[7px]"
-              >
-                <span
+          <div role="group" aria-label="Filter projects by type" className="flex flex-wrap gap-1 rounded-full border border-border bg-surface/90 p-1">
+            {FILTERS.map(({ id, label }) => {
+              const count = id === 'all' ? MORE_PROJECTS.length : MORE_PROJECTS.filter((p) => p.category === id).length;
+              return (
+                <button
+                  key={id}
+                  type="button"
+                  onClick={() => setFilter(id)}
+                  aria-pressed={filter === id}
                   className={cn(
-                    'block h-1.5 rounded-full transition-all duration-300',
-                    active === i ? 'w-8 bg-primary' : 'w-2.5 bg-white/15 group-hover/dot:bg-white/30',
+                    'relative flex min-h-10 items-center gap-1.5 rounded-full px-4 text-sm font-medium transition-colors',
+                    filter === id ? 'text-primary-foreground' : 'text-muted-foreground hover:text-foreground',
                   )}
-                />
-              </button>
-            ))}
+                >
+                  {filter === id && (
+                    <motion.span
+                      layoutId="project-filter-pill"
+                      className="absolute inset-0 rounded-full bg-primary"
+                      transition={{ type: 'spring', stiffness: 400, damping: 35 }}
+                    />
+                  )}
+                  <span className="relative">{label}</span>
+                  <span className="relative font-mono text-[11px] opacity-70">{count}</span>
+                </button>
+              );
+            })}
           </div>
+        </Reveal>
 
-          <div className="flex shrink-0 gap-2">
-            <Button variant="icon" size="icon" onClick={() => scrollByPage(-1)} disabled={atStart} aria-label="Previous projects">
-              <ArrowLeft size={18} />
-            </Button>
-            <Button variant="icon" size="icon" onClick={() => scrollByPage(1)} disabled={atEnd} aria-label="Next projects">
-              <ArrowRight size={18} />
-            </Button>
-          </div>
-        </div>
-      </Reveal>
+        <ul className="grid gap-4 sm:grid-cols-2 md:gap-6 lg:grid-cols-3">
+          <AnimatePresence mode="popLayout" initial={false}>
+            {visible.map((project) => (
+              <motion.li
+                key={project.title}
+                layout
+                initial={{ opacity: 0, scale: 0.94 }}
+                animate={{ opacity: 1, scale: 1 }}
+                exit={{ opacity: 0, scale: 0.94 }}
+                transition={{ type: 'spring', stiffness: 260, damping: 28 }}
+              >
+                <TiltCard className="h-full">
+                  <ProjectCard project={project} />
+                </TiltCard>
+              </motion.li>
+            ))}
+          </AnimatePresence>
+        </ul>
+      </div>
     </Section>
   );
 }

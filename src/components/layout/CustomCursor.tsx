@@ -3,12 +3,14 @@ import { useEffect } from 'react';
 import { useMediaQuery } from '@/hooks/useMediaQuery';
 
 const SPRING = { stiffness: 500, damping: 30, mass: 0.5 };
+const FILL_IDLE = 'transparent';
+const FILL_ACTIVE = 'color-mix(in oklab, var(--color-primary) 12%, transparent)';
 
 function Cursor() {
   const x = useSpring(-100, SPRING);
   const y = useSpring(-100, SPRING);
   const scale = useSpring(1, SPRING);
-  const fill = useMotionValue('rgba(0, 0, 0, 0)');
+  const fill = useMotionValue(FILL_IDLE);
 
   useEffect(() => {
     const onMove = (e: PointerEvent) => {
@@ -18,7 +20,7 @@ function Cursor() {
     const onOver = (e: PointerEvent) => {
       const interactive = (e.target as Element).closest('a, button, input, textarea, [role="button"]') !== null;
       scale.set(interactive ? 2 : 1);
-      fill.set(interactive ? 'rgba(0, 242, 255, 0.1)' : 'rgba(0, 0, 0, 0)');
+      fill.set(interactive ? FILL_ACTIVE : FILL_IDLE);
     };
 
     window.addEventListener('pointermove', onMove, { passive: true });

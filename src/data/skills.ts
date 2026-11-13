@@ -1,5 +1,5 @@
-import { Brain, Code2, Cpu, Database, Globe, Palette, Smartphone, Wrench } from 'lucide-react';
-import type { Language, Service, SkillGroup, Strength } from '@/types';
+import { Brain, Code2, Cpu, Database, Wrench } from 'lucide-react';
+import type { Language, SkillGroup, WorkingStyle } from '@/types';
 
 export const SKILL_GROUPS: SkillGroup[] = [
   { category: 'Programming', icon: Code2, skills: ['Python', 'C++', 'Java', 'C', 'TypeScript'] },
@@ -15,31 +15,17 @@ export const LANGUAGES: Language[] = [
   { name: 'English', level: 'B2', proficiency: 'Professional working proficiency', score: 4 },
 ];
 
-export const STRENGTHS: Strength[] = [
+export const WORKING_STYLE: WorkingStyle[] = [
   {
-    title: 'Analytical Thinking',
-    description: 'I focus on structuring work clearly, debugging methodically, and keeping solutions maintainable through problem decomposition.',
-    points: ['Problem-solving', 'Troubleshooting mindset', 'Attention to detail'],
+    title: 'Analytical',
+    description: 'I break problems down, debug methodically, and keep solutions structured enough for the next person to maintain.',
   },
   {
-    title: 'Team Collaboration',
-    description: 'Built through team projects, peer reviews, and cross-functional work where clear communication is vital.',
-    points: ['Clear communication', 'Team collaboration', 'Feedback integration'],
+    title: 'Collaborative',
+    description: 'Shaped by team projects, peer reviews, and club work in the IEEE AI Club and the Software Engineering Club, where clear communication matters.',
   },
   {
-    title: 'Adaptability & Learning',
-    description: 'Able to move across backend, ML, electronics, and systems contexts quickly without losing depth.',
-    points: ['Fast learner', 'Adaptability', 'Cross-domain agility'],
+    title: 'Adaptable',
+    description: 'I move between backend, ML, electronics, and systems work quickly, without losing depth.',
   },
-  {
-    title: 'Leadership & Initiative',
-    description: 'Experienced in leading technical clubs and academic initiatives, fostering a culture of collaboration and precision.',
-    points: ['Leadership', 'Project management', 'IEEE AI Club'],
-  },
-];
-
-export const SERVICES: Service[] = [
-  { title: 'Web Development', icon: Globe, description: 'Building robust, scalable web applications with modern frameworks.' },
-  { title: 'Web Design', icon: Palette, description: 'Creating intuitive, visually striking user interfaces and experiences.' },
-  { title: 'Mobile App Development', icon: Smartphone, description: 'Developing cross-platform mobile solutions for seamless user engagement.' },
 ];

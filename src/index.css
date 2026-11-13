@@ -1,8 +1,8 @@
 @import "tailwindcss";
 
 @theme {
-  --font-sans: "Outfit", ui-sans-serif, system-ui, sans-serif;
-  --font-display: "Outfit", ui-sans-serif, system-ui, sans-serif;
+  --font-sans: "Outfit Variable", "Outfit", ui-sans-serif, system-ui, sans-serif;
+  --font-display: "Outfit Variable", "Outfit", ui-sans-serif, system-ui, sans-serif;
   --font-mono: "JetBrains Mono", ui-monospace, SFMono-Regular, monospace;
   --font-serif: "Cormorant Garamond", ui-serif, Georgia, serif;
 
@@ -69,11 +69,11 @@
 }
 
 @utility card {
-  @apply rounded-3xl border border-border bg-surface/80 transition-colors duration-300;
+  @apply rounded-3xl border border-border bg-surface/95 transition-colors duration-300;
 }
 
 @utility card-interactive {
-  @apply card hover:border-primary/30 hover:bg-surface-2/80;
+  @apply card hover:border-primary/30 hover:bg-surface-2/95;
 }
 
 @utility eyebrow {

@@ -1,7 +1,8 @@
 import { AnimatePresence, motion } from 'motion/react';
-import { Linkedin, Menu, Terminal, X } from 'lucide-react';
+import { Linkedin, Menu, X } from 'lucide-react';
 import { useEffect, useRef, useState } from 'react';
 import { Button, ButtonLink } from '@/components/ui/Button';
+import ThemeToggle from '@/components/ui/ThemeToggle';
 import { LINKEDIN_URL, NAV_ITEMS, PROFILE, SOCIAL_LINKS } from '@/data/profile';
 import { useActiveSection } from '@/hooks/useActiveSection';
 import { useMediaQuery } from '@/hooks/useMediaQuery';
@@ -10,9 +11,21 @@ import { cn } from '@/lib/utils';
 
 const SECTION_IDS = NAV_ITEMS.map((item) => item.id);
 
+/** "SH" monogram plus the name; links back to the top. */
+function Brand() {
+  return (
+    <a href="#top" className="group flex min-h-11 shrink-0 items-center gap-2.5 pr-2">
+      <span className="flex size-8 items-center justify-center rounded-md bg-primary/12 font-mono text-[11px] font-semibold tracking-tight text-primary transition-colors group-hover:bg-primary/20">
+        SH
+      </span>
+      <span className="whitespace-nowrap text-sm font-semibold tracking-tight">{PROFILE.name}</span>
+    </a>
+  );
+}
+
 export default function Navbar() {
   const [isOpen, setIsOpen] = useState(false);
-  const scrolled = useScrolled(40);
+  const scrolled = useScrolled(24);
   const active = useActiveSection(SECTION_IDS);
   const drawerRef = useRef<HTMLDivElement>(null);
   const toggleRef = useRef<HTMLButtonElement>(null);
@@ -23,7 +36,7 @@ export default function Navbar() {
     if (isDesktop) setIsOpen(false);
   }, [isDesktop]);
 
-  // Mobile drawer: lock scroll, close on Escape, move focus in and back out.
+  // Mobile menu: lock scroll, close on Escape, move focus in and back out.
   useEffect(() => {
     if (!isOpen) return;
     const toggle = toggleRef.current;
@@ -44,39 +57,28 @@ export default function Navbar() {
     <>
       <header
         className={cn(
-          'fixed inset-x-0 top-0 z-50 pl-[env(safe-area-inset-left)] pr-[env(safe-area-inset-right)] transition-[padding] duration-500 print:hidden',
-          scrolled ? 'pt-[max(0.5rem,env(safe-area-inset-top))] sm:pt-3' : 'pt-[max(1.25rem,env(safe-area-inset-top))]',
+          'fixed inset-x-0 top-0 z-50 border-b pl-[env(safe-area-inset-left)] pr-[env(safe-area-inset-right)] pt-[env(safe-area-inset-top)] transition-colors duration-300 print:hidden',
+          scrolled || isOpen ? 'border-border bg-background/80 backdrop-blur-xl' : 'border-transparent',
         )}
       >
-        <nav
-          aria-label="Main"
-          className={cn(
-            'mx-auto flex w-[calc(100%-1rem)] max-w-6xl items-center justify-between gap-3 rounded-full py-1.5 pl-2 pr-1.5 transition-all duration-500 sm:w-[calc(100%-2rem)] sm:py-2 sm:pl-4 sm:pr-2 lg:px-6',
-            scrolled && 'border border-border bg-background/70 shadow-2xl shadow-black/40 backdrop-blur-xl',
-          )}
-        >
-          <a href="#top" className="group flex min-h-11 shrink-0 items-center gap-2.5 rounded-full pr-2">
-            <span className="flex size-9 items-center justify-center rounded-full border border-primary/30 bg-primary/10 text-primary transition-colors group-hover:bg-primary group-hover:text-primary-foreground">
-              <Terminal size={15} aria-hidden />
-            </span>
-            <span className="whitespace-nowrap text-sm font-semibold tracking-wide">{PROFILE.name}</span>
-          </a>
+        <nav aria-label="Main" className="container mx-auto flex h-16 max-w-6xl items-center justify-between gap-3 px-5 sm:px-6">
+          <Brand />
 
-          <ul className="hidden items-center gap-0.5 lg:flex xl:gap-1">
+          <ul className="hidden items-center gap-1 lg:flex">
             {NAV_ITEMS.map((item) => (
               <li key={item.id}>
                 <a
                   href={`#${item.id}`}
                   aria-current={active === item.id ? 'true' : undefined}
                   className={cn(
-                    'relative block whitespace-nowrap rounded-full px-3 py-2 text-sm transition-colors xl:px-3.5',
+                    'relative block rounded-md px-3 py-2 text-sm transition-colors',
                     active === item.id ? 'text-foreground' : 'text-muted-foreground hover:text-foreground',
                   )}
                 >
                   {active === item.id && (
                     <motion.span
                       layoutId="nav-pill"
-                      className="absolute inset-0 -z-10 rounded-full bg-white/10"
+                      className="absolute inset-0 -z-10 rounded-md bg-foreground/[0.06]"
                       transition={{ type: 'spring', stiffness: 400, damping: 35 }}
                     />
                   )}
@@ -87,8 +89,14 @@ export default function Navbar() {
           </ul>
 
           <div className="flex items-center gap-2">
-            <ButtonLink href={LINKEDIN_URL} target="_blank" rel="noreferrer" size="sm"
-              className={cn('hidden h-10 sm:inline-flex', isOpen && 'invisible')}
+            <ThemeToggle />
+            <ButtonLink
+              href={LINKEDIN_URL}
+              target="_blank"
+              rel="noreferrer"
+              variant="icon"
+              size="sm"
+              className={cn('hidden text-foreground sm:inline-flex', isOpen && 'invisible')}
               tabIndex={isOpen ? -1 : undefined}
             >
               <Linkedin size={14} aria-hidden />
@@ -113,55 +121,52 @@ export default function Navbar() {
       <AnimatePresence>
         {isOpen && (
           <motion.div
+            id="mobile-menu"
+            ref={drawerRef}
+            role="dialog"
+            aria-modal="true"
+            aria-label="Navigation"
             initial={{ opacity: 0 }}
             animate={{ opacity: 1 }}
             exit={{ opacity: 0 }}
-            className="fixed inset-0 z-40 bg-black/60 backdrop-blur-md lg:hidden"
-            onClick={() => setIsOpen(false)}
+            transition={{ duration: 0.2 }}
+            className="fixed inset-0 z-40 flex flex-col justify-between gap-8 overflow-y-auto overscroll-contain bg-background px-5 pb-[max(2rem,env(safe-area-inset-bottom))] pt-24 sm:px-6 lg:hidden [@media(max-height:30rem)]:pt-20"
           >
-            <motion.div
-              id="mobile-menu"
-              ref={drawerRef}
-              role="dialog"
-              aria-modal="true"
-              aria-label="Navigation"
-              initial={{ x: '100%' }}
-              animate={{ x: 0 }}
-              exit={{ x: '100%' }}
-              transition={{ type: 'spring', damping: 30, stiffness: 260 }}
-              className="absolute inset-y-0 right-0 flex w-[min(85%,24rem)] flex-col justify-between gap-8 overflow-y-auto overscroll-contain border-l border-border bg-surface px-6 pb-[max(2rem,env(safe-area-inset-bottom))] pr-[max(1.5rem,env(safe-area-inset-right))] pt-24 sm:px-8 [@media(max-height:30rem)]:pt-20"
-              onClick={(e) => e.stopPropagation()}
-            >
-              <ul className="flex flex-col gap-1 [@media(max-height:30rem)]:grid [@media(max-height:30rem)]:grid-cols-2">
-                {NAV_ITEMS.map((item) => (
-                  <li key={item.id}>
-                    <a
-                      href={`#${item.id}`}
-                      onClick={() => setIsOpen(false)}
-                      className={cn(
-                        'block py-2 text-2xl font-semibold transition-colors sm:text-3xl [@media(max-height:30rem)]:text-xl',
-                        active === item.id ? 'text-primary' : 'text-foreground hover:text-primary',
-                      )}
-                    >
-                      {item.label}
-                    </a>
-                  </li>
-                ))}
-              </ul>
+            <ul className="border-t border-border [@media(max-height:30rem)]:grid [@media(max-height:30rem)]:grid-cols-2">
+              {NAV_ITEMS.map((item, i) => (
+                <motion.li
+                  key={item.id}
+                  initial={{ opacity: 0, y: 8 }}
+                  animate={{ opacity: 1, y: 0 }}
+                  transition={{ delay: 0.04 * i, duration: 0.25 }}
+                  className="border-b border-border"
+                >
+                  <a
+                    href={`#${item.id}`}
+                    onClick={() => setIsOpen(false)}
+                    className={cn(
+                      'block py-4 text-2xl font-semibold tracking-tight transition-colors [@media(max-height:30rem)]:py-2 [@media(max-height:30rem)]:text-lg',
+                      active === item.id ? 'text-primary' : 'text-foreground hover:text-primary',
+                    )}
+                  >
+                    {item.label}
+                  </a>
+                </motion.li>
+              ))}
+            </ul>
 
-              <div className="space-y-5">
-                <div className="flex gap-3">
-                  {SOCIAL_LINKS.map(({ label, href, icon: Icon }) => (
-                    <ButtonLink key={label} href={href} target="_blank" rel="noreferrer" variant="icon" size="icon" aria-label={label}>
-                      <Icon size={18} />
-                    </ButtonLink>
-                  ))}
-                </div>
-                <ButtonLink href="#contact" onClick={() => setIsOpen(false)} size="lg" className="w-full">
-                  Get in touch
-                </ButtonLink>
+            <div className="space-y-4">
+              <div className="flex gap-2">
+                {SOCIAL_LINKS.map(({ label, href, icon: Icon }) => (
+                  <ButtonLink key={label} href={href} target="_blank" rel="noreferrer" variant="icon" size="icon" className="size-11" aria-label={label}>
+                    <Icon size={18} />
+                  </ButtonLink>
+                ))}
               </div>
-            </motion.div>
+              <ButtonLink href="#contact" onClick={() => setIsOpen(false)} size="lg" className="w-full">
+                Get in touch
+              </ButtonLink>
+            </div>
           </motion.div>
         )}
       </AnimatePresence>

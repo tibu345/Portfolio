@@ -1,12 +1,9 @@
-import { Cog, ShoppingBag, Sun } from 'lucide-react';
 import type { Project, ProjectCategory } from '@/types';
 
 import cedarsImg from '@/assets/cedars.png?cover';
 import docucaptionImg from '@/assets/Docucaption.png?cover';
-import headerImg from '@/assets/header.png?cover';
 import istidlalImg from '@/assets/istidlal-v2.png?cover';
 import kernelImg from '@/assets/kernel.png?cover';
-import samLibrariesImg from '@/assets/sam-libraries.png?cover';
 import wasteProjectImg from '@/assets/waste-project.png?cover';
 
 export const PROJECT_CATEGORIES: { id: ProjectCategory; label: string }[] = [
@@ -29,6 +26,7 @@ export const FEATURED_PROJECTS: Project[] = [
     category: 'ml',
     tags: ['Computer Vision', 'YOLO', 'Analytics', 'Sensors'],
     image: wasteProjectImg,
+    pipeline: ['Camera feed', 'YOLO detection', 'Event detection', 'Route analytics'],
     highlights: [
       'YOLO-based detection of garbage trucks and waste bags',
       'Sensor data integrated to optimise collection routes',
@@ -44,6 +42,7 @@ export const FEATURED_PROJECTS: Project[] = [
     category: 'software',
     tags: ['Word Automation', 'DOCX', 'Academic Tool', 'Productivity'],
     image: docucaptionImg,
+    pipeline: ['Upload DOCX', 'Find figures & tables', 'Edit captions', 'Export with Word fields'],
     demo: 'https://tibu345.github.io/DocuCaption-Pro/',
     highlights: [
       'Detects figures and tables inside DOCX files',
@@ -60,6 +59,8 @@ export const FEATURED_PROJECTS: Project[] = [
     category: 'software',
     tags: ['C', 'Python', 'PyQt', 'ctypes'],
     image: kernelImg,
+    // TODO(sami): inferred from the tech tags (PyQt, ctypes, C). Correct it if the layers differ.
+    pipeline: ['CLI / PyQt GUI', 'ctypes bridge', 'C kernel core', 'Scheduler & memory'],
     github: 'https://github.com/tibu345/OSproj',
     highlights: [
       'FCFS, Round Robin, and Priority scheduling',
@@ -72,15 +73,6 @@ export const FEATURED_PROJECTS: Project[] = [
 
 export const MORE_PROJECTS: Project[] = [
   {
-    title: 'Food Delivery User Behavior Prediction',
-    description:
-      'ML pipeline estimating order completion from session behaviour and promotions, built in a competitive data science setting. Models tuned with ROC-AUC, cross-validation, and hyperparameter search.',
-    category: 'ml',
-    tags: ['Python', 'Machine Learning', 'Feature Engineering', 'EDA'],
-    image: headerImg,
-    github: 'https://github.com/tibu345/AUC-hunters',
-  },
-  {
     title: 'ISTIDLAL',
     description:
       'Educational platform for science and tech discovery. Turns curated YouTube content into structured topics with deterministic learning paths for students.',
@@ -90,15 +82,6 @@ export const MORE_PROJECTS: Project[] = [
     github: 'https://github.com/tibu345/ISTIDLAL',
   },
   {
-    title: 'SAM-Libraries',
-    description:
-      'Database-driven platform for managing inventory and transactions, with FastAPI backend services behind an Angular administrative interface.',
-    category: 'software',
-    tags: ['FastAPI', 'Python', 'MySQL', 'Angular'],
-    image: samLibrariesImg,
-    github: 'https://github.com/tibu345/SAM-Libraries-',
-  },
-  {
     title: 'Cedar Heights',
     description:
       'Real estate landing page concept for property development pitches: residences, location, amenities, galleries, inquiries, and site visit booking in a single page.',
@@ -106,29 +89,5 @@ export const MORE_PROJECTS: Project[] = [
     tags: ['React', 'Vite', 'Tailwind'],
     image: cedarsImg,
     demo: 'https://tibu345.github.io/cedar-heights/',
-  },
-  {
-    title: '961-STORE',
-    description: 'Collaborative e-commerce platform supporting end-to-end shopping workflows, delivered iteratively as a team.',
-    category: 'software',
-    tags: ['React', 'Node.js', 'MongoDB', 'JavaScript'],
-    icon: ShoppingBag,
-    github: 'https://github.com/tibu345/961Store',
-  },
-  {
-    title: 'Car Transmission System',
-    description:
-      'Transmission control system designed and simulated with state-machine driven control, applying sequential logic and verification practices.',
-    category: 'hardware',
-    tags: ['Verilog', 'Digital Logic', 'Simulation'],
-    icon: Cog,
-  },
-  {
-    title: 'Solar Panel Tracker',
-    description:
-      'Automated tracker that adjusts panel orientation using light sensors, actuator control, and closed-loop logic.',
-    category: 'hardware',
-    tags: ['Electronics', 'Control Systems', 'Sensors'],
-    icon: Sun,
   },
 ];

@@ -5,13 +5,13 @@ export const PROFILE = {
   name: 'Sami Harb',
   role: 'Computer Engineer',
   summary:
-    'Computer engineer working across machine learning, systems, and networks. Senior at the Lebanese American University, graduating Fall 2026.',
+    'Computer engineer focused on AI software engineering, backend development, and machine learning. Senior at the Lebanese American University, graduating Fall 2026.',
   email: 'harbs4678@gmail.com',
   linkedin: 'linkedin.com/in/sami-harb',
   github: 'github.com/tibu345',
   location: 'Beirut, Lebanon',
   graduation: 'Fall 2026',
-  focus: 'IT Systems, ML',
+  focus: 'AI Software Engineering, Backend, ML',
   availability: 'Open to opportunities',
   status: 'Open to work',
 };

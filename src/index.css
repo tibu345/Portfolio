@@ -1,27 +1,69 @@
 @import "tailwindcss";
 
+/*
+ * Design system: "engineering datasheet".
+ * Neutral greys, one accent, hairline rules, Inter for reading and JetBrains Mono for labels.
+ * Every colour comes from the theme variables below, so light and dark share all the markup.
+ */
+
+/* `dark:` follows the theme the visitor chose (or their system), not only the system setting. */
+@custom-variant dark (&:where([data-theme="dark"], [data-theme="dark"] *));
+
 @theme {
-  --font-sans: "Outfit Variable", "Outfit", ui-sans-serif, system-ui, sans-serif;
-  --font-display: "Outfit Variable", "Outfit", ui-sans-serif, system-ui, sans-serif;
-  --font-mono: "JetBrains Mono", ui-monospace, SFMono-Regular, monospace;
-  --font-serif: "Cormorant Garamond", ui-serif, Georgia, serif;
-
-  --color-primary: oklch(0.88 0.16 200);
-  --color-primary-foreground: oklch(0 0 0);
-  --color-background: oklch(0.11 0 0);
-  --color-surface: oklch(0.145 0.003 260);
-  --color-surface-2: oklch(0.19 0.004 260);
-  --color-foreground: oklch(0.98 0 0);
-  --color-muted-foreground: oklch(0.7 0.01 260);
-  --color-border: oklch(1 0 0 / 0.08);
-
-  --shadow-glow: 0 0 32px -4px oklch(0.88 0.16 200 / 0.45);
+  --font-sans: "Inter Variable", ui-sans-serif, system-ui, sans-serif;
+  --font-display: "Inter Variable", ui-sans-serif, system-ui, sans-serif;
+  --font-mono: "JetBrains Mono Variable", ui-monospace, SFMono-Regular, Menlo, monospace;
 
   --animate-blink: blink 1s steps(2, start) infinite;
 
   @keyframes blink {
     to { visibility: hidden; }
   }
+}
+
+/* Utilities read the theme variables directly, so switching theme is just swapping these values. */
+@theme inline {
+  --color-background: var(--bg);
+  --color-surface: var(--surface);
+  --color-surface-2: var(--surface-2);
+  --color-foreground: var(--fg);
+  --color-muted-foreground: var(--muted);
+  --color-border: var(--line);
+  --color-primary: var(--accent);
+  --color-primary-foreground: var(--accent-fg);
+
+  --shadow-glow: 0 0 0 1px var(--accent-ring), 0 8px 28px -12px var(--accent-ring);
+}
+
+/* Dark is the default for everyone; light only when the visitor picks it (script in index.html). */
+:root,
+:root[data-theme="dark"] {
+  color-scheme: dark;
+  --bg: oklch(0.155 0.004 260);
+  --surface: oklch(0.185 0.005 260);
+  --surface-2: oklch(0.215 0.006 260);
+  --fg: oklch(0.965 0.003 260);
+  --muted: oklch(0.7 0.012 260);
+  --line: oklch(1 0 0 / 0.09);
+  --accent: oklch(0.82 0.1 205);
+  --accent-fg: oklch(0.17 0.02 220);
+  --accent-ring: oklch(0.82 0.1 205 / 0.35);
+  --grid-dot: oklch(1 0 0 / 0.08);
+}
+
+/* Light: warm beige paper rather than white, with brown-black ink. */
+:root[data-theme="light"] {
+  color-scheme: light;
+  --bg: oklch(0.955 0.018 85);
+  --surface: oklch(0.975 0.013 85);
+  --surface-2: oklch(0.93 0.022 82);
+  --fg: oklch(0.25 0.018 60);
+  --muted: oklch(0.47 0.022 60);
+  --line: oklch(0.3 0.03 60 / 0.15);
+  --accent: oklch(0.5 0.09 200);
+  --accent-fg: oklch(0.98 0.01 85);
+  --accent-ring: oklch(0.5 0.09 200 / 0.3);
+  --grid-dot: oklch(0.3 0.03 60 / 0.13);
 }
 
 @layer base {
@@ -31,20 +73,23 @@
 
   html {
     scroll-behavior: smooth;
-    color-scheme: dark;
-    scrollbar-color: oklch(1 0 0 / 0.2) var(--color-background);
+    scrollbar-color: color-mix(in oklab, var(--fg) 22%, transparent) var(--bg);
     scrollbar-width: thin;
   }
 
   body {
     @apply bg-background text-foreground font-sans antialiased overflow-x-clip;
-    letter-spacing: -0.01em;
+    /* Inter: single-storey a, open digits; optical size follows the font size automatically. */
+    font-feature-settings: "cv11", "ss01";
+    font-optical-sizing: auto;
+    line-height: 1.6;
     -webkit-tap-highlight-color: transparent;
     -webkit-text-size-adjust: 100%;
     text-size-adjust: 100%;
     /* Keep content clear of notches / rounded corners in landscape. */
     padding-left: env(safe-area-inset-left);
     padding-right: env(safe-area-inset-right);
+    transition: background-color 0.25s ease, color 0.25s ease;
   }
 
   /* Scale the whole rem-based layout up a little on large and very large screens. */
@@ -56,7 +101,8 @@
   }
 
   ::selection {
-    @apply bg-primary text-primary-foreground;
+    background: color-mix(in oklab, var(--accent) 30%, transparent);
+    color: var(--fg);
   }
 
   :focus-visible {
@@ -65,43 +111,48 @@
 
   @media (prefers-reduced-motion: reduce) {
     html { scroll-behavior: auto; }
+    body { transition: none; }
   }
 }
 
+/* A bordered panel. Used sparingly: most content sits on hairline rules instead. */
 @utility card {
-  @apply rounded-3xl border border-border bg-surface/95 transition-colors duration-300;
+  @apply rounded-lg border border-border bg-surface transition-colors duration-200;
 }
 
 @utility card-interactive {
-  @apply card hover:border-primary/30 hover:bg-surface-2/95;
+  @apply card hover:border-foreground/25;
 }
 
+/* Small mono label above headings and in spec tables. */
 @utility eyebrow {
-  @apply font-serif italic text-sm font-semibold uppercase tracking-[0.3em] text-primary;
+  @apply font-mono text-[11px] font-medium uppercase tracking-[0.14em] text-muted-foreground tabular-nums;
 }
 
 @utility chip {
-  @apply inline-flex items-center rounded-full border border-border bg-white/[0.03] px-3 py-1 text-xs text-muted-foreground;
+  @apply inline-flex items-center rounded-md border border-border px-2 py-0.5 font-mono text-[11px] text-muted-foreground;
 }
 
 /* Fluid headings: fit a 280px fold screen, and also shrink on short viewports (landscape phones, small laptops). */
 @utility text-display-xl {
-  font-size: clamp(2.5rem, min(1rem + 8vw, 3rem + 9svh), 8.5rem);
-  line-height: 0.92;
-  letter-spacing: -0.045em;
+  font-size: clamp(2.75rem, min(1rem + 7vw, 2.5rem + 7svh), 6.5rem);
+  line-height: 0.98;
+  letter-spacing: -0.04em;
+  font-weight: 650;
 }
 
 @utility text-display-md {
-  font-size: clamp(1.875rem, 1.25rem + 3vw, 4.5rem);
-  line-height: 1.08;
+  font-size: clamp(1.75rem, 1.3rem + 2vw, 3rem);
+  line-height: 1.12;
+  letter-spacing: -0.03em;
+  font-weight: 620;
 }
 
+/* Engineering-paper dot grid, fading out from the upper right. */
 @utility bg-grid {
-  background-size: 56px 56px;
-  background-image:
-    linear-gradient(to right, oklch(1 0 0 / 0.06) 1px, transparent 1px),
-    linear-gradient(to bottom, oklch(1 0 0 / 0.06) 1px, transparent 1px);
-  mask-image: radial-gradient(ellipse at center, black 30%, transparent 75%);
+  background-image: radial-gradient(var(--grid-dot) 1px, transparent 1px);
+  background-size: 22px 22px;
+  mask-image: radial-gradient(ellipse at 70% 35%, black 15%, transparent 70%);
 }
 
 @utility no-scrollbar {
@@ -111,14 +162,15 @@
 
 /* Printing / "Save as PDF": light theme, everything visible, no decoration. */
 @media print {
-  :root {
-    --color-background: #fff;
-    --color-surface: #fff;
-    --color-surface-2: #fff;
-    --color-foreground: #000;
-    --color-muted-foreground: #444;
-    --color-primary: #00727d;
-    --color-border: #ccc;
+  :root,
+  :root[data-theme] {
+    --bg: #fff;
+    --surface: #fff;
+    --surface-2: #fff;
+    --fg: #000;
+    --muted: #444;
+    --accent: #00727d;
+    --line: #ccc;
   }
   body { padding: 0; }
   /* Scroll-reveal elements may not have animated in yet. */

@@ -9,9 +9,12 @@ export interface Project {
   description: string;
   category: ProjectCategory;
   tags: string[];
-  /** Screenshot. Projects without one get a generated cover with `icon`. */
+  /** Screenshot of the real thing. */
   image?: ResponsiveImage;
+  /** Shown in place of a screenshot when there is none. */
   icon?: LucideIcon;
+  /** How it works, as the stages data or control passes through. Only shown for featured projects. */
+  pipeline?: string[];
   /** What was built, as short points. Only shown for featured projects. */
   highlights?: string[];
   /** Source code repository */

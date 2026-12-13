@@ -3,19 +3,19 @@ import { PROFILE, SOCIAL_LINKS } from '@/data/profile';
 
 export default function Footer() {
   return (
-    <footer className="border-t border-border py-10 pb-[max(2.5rem,env(safe-area-inset-bottom))]">
-      <div className="container mx-auto flex flex-col items-center justify-between gap-6 px-4 sm:flex-row sm:px-6">
-        <div className="text-center sm:text-left">
-          <p className="font-semibold">{PROFILE.name}</p>
-          <p className="text-sm text-muted-foreground">
-            © {new Date().getFullYear()} · {PROFILE.role} · {PROFILE.location}
+    <footer className="relative border-t border-border bg-background py-8 pb-[max(2rem,env(safe-area-inset-bottom))]">
+      <div className="container mx-auto flex max-w-6xl flex-col gap-5 px-5 sm:flex-row sm:items-center sm:justify-between sm:px-6">
+        <div>
+          <p className="text-sm font-semibold">{PROFILE.name}</p>
+          <p className="mt-1 font-mono text-[11px] uppercase tracking-wider text-muted-foreground">
+            © {new Date().getFullYear()} · Built with React, Three.js &amp; Tailwind
           </p>
         </div>
 
-        <div className="flex items-center gap-3">
+        <div className="flex items-center gap-2">
           {SOCIAL_LINKS.map(({ label, href, icon: Icon }) => (
             <ButtonLink key={label} href={href} target="_blank" rel="noreferrer" variant="icon" size="icon" aria-label={label}>
-              <Icon size={18} />
+              <Icon size={17} />
             </ButtonLink>
           ))}
         </div>

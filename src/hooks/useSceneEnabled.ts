@@ -1,6 +1,9 @@
 import { useState } from 'react';
 import { useMediaQuery } from './useMediaQuery';
 
+/** The 3D scene only runs on large screens (Tailwind's `lg`), where the hero has room for its viewport. */
+const SCENE_MIN_WIDTH = '(min-width: 64rem)';
+
 type NavigatorHints = Navigator & { deviceMemory?: number; connection?: { saveData?: boolean } };
 
 function deviceCanRunScene(): boolean {
@@ -15,10 +18,12 @@ function deviceCanRunScene(): boolean {
   }
 }
 
-/** Whether to load the WebGL background at all. When false the page keeps its static backdrop. */
+/** Whether to load the hero wireframe at all. When false the hero is text only. */
 export function useSceneEnabled(): boolean {
   const [capable] = useState(deviceCanRunScene);
   const motionAllowed = useMediaQuery('(prefers-reduced-motion: no-preference)');
   const printing = useMediaQuery('print');
-  return capable && motionAllowed && !printing;
+  // Phones and tablets get the page without the scene: it is never downloaded there.
+  const largeEnough = useMediaQuery(SCENE_MIN_WIDTH);
+  return capable && motionAllowed && largeEnough && !printing;
 }

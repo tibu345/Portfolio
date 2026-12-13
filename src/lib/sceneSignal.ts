@@ -1,13 +1,15 @@
+import type { WireShape } from '@/lib/three/wireframes';
+
 /**
- * Hand-off between the hero (DOM) and the WebGL scene, which load independently.
- * The scene reads these once per frame; nothing here triggers a React render.
+ * Hand-off between the hero caption (DOM) and the WebGL wireframe, which loads separately.
+ * The wireframe reads this once per frame; nothing here triggers a React render.
  */
 export const heroSignal = {
-  /** True once the hero terminal has run its last command; the sphere forms only after that. */
-  terminalFinished: false,
+  /** The model the hero is showing. Changing it makes the wireframe erase and redraw. */
+  shape: 'laptop' as WireShape,
 };
 
-/** The hero terminal: particles stream out of its centre when the sphere is generated. */
-export const HERO_TERMINAL_ID = 'hero-terminal';
-/** Invisible box in the hero that marks where the sphere sits and how large it may be. */
-export const HERO_SPHERE_ANCHOR_ID = 'hero-sphere-anchor';
+/** The hero caption beneath the model. */
+export const HERO_TERMINAL_ID = 'hero-caption';
+/** The box in the hero that holds the 3D model. */
+export const HERO_SPHERE_ANCHOR_ID = 'hero-model';

@@ -1,7 +1,7 @@
 import { Component, Suspense, lazy, useEffect, useState, type ReactNode } from 'react';
 import { useSceneEnabled } from '@/hooks/useSceneEnabled';
 
-const SceneCanvas = lazy(() => import('./SceneCanvas'));
+const WireframeCanvas = lazy(() => import('./WireframeCanvas'));
 
 /** The scene is decoration: if it fails to load or WebGL dies, drop it and keep the page. */
 class SceneBoundary extends Component<{ children: ReactNode }, { failed: boolean }> {
@@ -16,7 +16,7 @@ class SceneBoundary extends Component<{ children: ReactNode }, { failed: boolean
   }
 }
 
-/** Loads the WebGL background after first paint, and only on devices that can run it. */
+/** Loads the hero wireframe after first paint, and only on devices that can run it. Fills its parent. */
 export default function Scene() {
   const enabled = useSceneEnabled();
   const [idle, setIdle] = useState(false);
@@ -36,7 +36,7 @@ export default function Scene() {
   return (
     <SceneBoundary>
       <Suspense fallback={null}>
-        <SceneCanvas />
+        <WireframeCanvas />
       </Suspense>
     </SceneBoundary>
   );

@@ -1,80 +1,93 @@
 import { motion } from 'motion/react';
+import { Languages as LanguagesIcon, type LucideIcon } from 'lucide-react';
+import type { ReactNode } from 'react';
 import Section from '@/components/ui/Section';
 import SectionHeader from '@/components/ui/SectionHeader';
 import { LANGUAGES, SKILL_GROUPS } from '@/data/skills';
 import { fadeUp, inViewOnce, staggerContainer } from '@/lib/motion';
+import { projectCountFor, setSkillFilter, useSkillFilter } from '@/lib/skillFilter';
 import { cn } from '@/lib/utils';
 
-const CEFR_STEPS = 6;
+/** A skill. If any project used it, it is shown in the accent colour and filters the Projects section. */
+function Skill({ skill, active }: { skill: string; active: boolean }) {
+  const count = projectCountFor(skill);
+  if (count === 0) return <span className="text-muted-foreground">{skill}</span>;
+
+  const select = () => {
+    setSkillFilter(skill);
+    document.getElementById('projects')?.scrollIntoView();
+  };
+
+  return (
+    <button
+      type="button"
+      onClick={select}
+      aria-label={`${skill}: show ${count} ${count === 1 ? 'project' : 'projects'}`}
+      className={cn('inline-flex h-8 items-center text-primary underline-offset-4 transition-colors hover:text-foreground hover:underline', active && 'font-medium underline')}
+    >
+      {skill}
+    </button>
+  );
+}
+
+/** One row of the skills table: the category on the left, its skills on the right. */
+function Row({ icon: Icon, title, children }: { icon: LucideIcon; title: string; children: ReactNode }) {
+  return (
+    <motion.div variants={fadeUp} className="grid gap-2 py-5 md:grid-cols-[14rem_minmax(0,1fr)] md:items-center md:gap-10">
+      <dt className="flex items-center gap-2.5 text-sm font-semibold">
+        <Icon size={16} aria-hidden className="text-primary" />
+        {title}
+      </dt>
+      <dd>
+        <ul className="flex flex-wrap items-center gap-x-5 text-sm [&>li]:flex [&>li]:min-h-8 [&>li]:items-center">{children}</ul>
+      </dd>
+    </motion.div>
+  );
+}
 
 export default function Skills() {
+  const activeSkill = useSkillFilter();
+
   return (
     <Section id="skills">
       <SectionHeader
-        eyebrow="Capabilities"
-        title="Technical arsenal"
+        eyebrow="Skills"
+        title="Tools I work with"
         description={
           <>
-            Bridging the gap between <span className="font-serif italic text-foreground">silicon and source code</span>.
+            From silicon to source code. <span className="text-primary">Highlighted</span> skills link to the projects that used them.
           </>
         }
       />
 
-      <motion.div
+      {/* Faint rules between rows keep the table readable without boxing it in. */}
+      <motion.dl
         variants={staggerContainer}
         initial="hidden"
         whileInView="visible"
         viewport={inViewOnce}
-        className="mx-auto grid max-w-6xl gap-3 sm:grid-cols-2 sm:gap-4 lg:grid-cols-6"
+        className="divide-y divide-foreground/10 border-y border-foreground/10"
       >
-        {SKILL_GROUPS.map(({ category, icon: Icon, skills }, i) => (
-          <motion.article
-            key={category}
-            variants={fadeUp}
-            className={cn(
-              'card-interactive group p-5 sm:p-6',
-              i < 2 ? 'lg:col-span-3' : 'lg:col-span-2',
-              i === SKILL_GROUPS.length - 1 && SKILL_GROUPS.length % 2 === 1 && 'sm:col-span-2 lg:col-span-2',
-            )}
-          >
-            <div className="mb-4 flex items-center gap-3 sm:mb-5">
-              <span className="rounded-xl border border-border bg-white/5 p-2.5 text-primary transition-colors group-hover:bg-primary group-hover:text-primary-foreground">
-                <Icon size={20} aria-hidden />
-              </span>
-              <h3 className="text-lg font-semibold">{category}</h3>
-            </div>
-            <ul className="flex flex-wrap gap-2">
-              {skills.map((skill) => (
-                <li key={skill} className="chip">
-                  {skill}
-                </li>
-              ))}
-            </ul>
-          </motion.article>
-        ))}
-
-        <motion.article variants={fadeUp} className="card p-5 sm:col-span-2 sm:p-6 lg:col-span-6">
-          <h3 className="mb-5 text-lg font-semibold">Languages</h3>
-          <ul className="grid gap-6 sm:grid-cols-2 md:grid-cols-3">
-            {LANGUAGES.map((lang) => (
-              <li key={lang.name}>
-                <div className="mb-1 flex items-baseline justify-between">
-                  <span className="font-medium">{lang.name}</span>
-                  <span className="rounded-full border border-primary/25 bg-primary/10 px-2.5 py-0.5 font-mono text-xs text-primary">
-                    {lang.level}
-                  </span>
-                </div>
-                <p className="mb-3 text-sm text-muted-foreground">{lang.proficiency}</p>
-                <div className="flex gap-1" role="img" aria-label={`${lang.level}: level ${lang.score} of ${CEFR_STEPS}`}>
-                  {Array.from({ length: CEFR_STEPS }, (_, step) => (
-                    <span key={step} className={cn('h-1.5 flex-1 rounded-full', step < lang.score ? 'bg-primary' : 'bg-white/10')} />
-                  ))}
-                </div>
+        {SKILL_GROUPS.map(({ category, icon, skills }) => (
+          <Row key={category} icon={icon} title={category}>
+            {skills.map((skill) => (
+              <li key={skill}>
+                <Skill skill={skill} active={skill === activeSkill} />
               </li>
             ))}
-          </ul>
-        </motion.article>
-      </motion.div>
+          </Row>
+        ))}
+
+        <Row icon={LanguagesIcon} title="Languages">
+          {LANGUAGES.map((lang) => (
+            <li key={lang.name} className="gap-2">
+              <span className="text-foreground">{lang.name}</span>
+              <span className="font-mono text-xs text-primary">{lang.level}</span>
+              <span className="text-xs text-muted-foreground">{lang.proficiency}</span>
+            </li>
+          ))}
+        </Row>
+      </motion.dl>
     </Section>
   );
 }

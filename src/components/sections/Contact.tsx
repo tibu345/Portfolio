@@ -1,10 +1,10 @@
-import { CheckCircle2, Linkedin, Mail, MapPin, Send, type LucideIcon } from 'lucide-react';
+import { ArrowUpRight, CheckCircle2, Mail, Send } from 'lucide-react';
 import { useState, type FormEvent } from 'react';
-import { Button } from '@/components/ui/Button';
+import { Button, ButtonLink } from '@/components/ui/Button';
 import Reveal from '@/components/ui/Reveal';
 import Section from '@/components/ui/Section';
 import SectionHeader from '@/components/ui/SectionHeader';
-import { PROFILE } from '@/data/profile';
+import { LINKEDIN_URL, PROFILE } from '@/data/profile';
 import { cn } from '@/lib/utils';
 
 const GOOGLE_FORM_ACTION_URL =
@@ -13,21 +13,21 @@ const GOOGLE_FORM_ACTION_URL =
 const FIELDS = [
   { name: 'name', label: 'Name', entry: 'entry.985518816', placeholder: 'Jane Doe', required: true, type: 'text', autoComplete: 'name' },
   { name: 'email', label: 'Email', entry: 'entry.1289129577', placeholder: 'jane@example.com', required: true, type: 'email', autoComplete: 'email' },
-  { name: 'subject', label: 'Subject', entry: 'entry.378830934', placeholder: 'Project inquiry', required: false, type: 'text', autoComplete: 'off' },
+  { name: 'subject', label: 'Subject', entry: 'entry.378830934', placeholder: 'Role or topic', required: false, type: 'text', autoComplete: 'off' },
 ] as const;
 
 const MESSAGE_ENTRY = 'entry.1255744465';
 
-const CHANNELS: { label: string; value: string; href?: string; icon: LucideIcon }[] = [
-  { label: 'Email', value: PROFILE.email, href: `mailto:${PROFILE.email}`, icon: Mail },
-  { label: 'LinkedIn', value: PROFILE.linkedin, href: `https://${PROFILE.linkedin}`, icon: Linkedin },
-  { label: 'Location', value: PROFILE.location, icon: MapPin },
+const CHANNELS: [label: string, value: string, href?: string][] = [
+  ['LinkedIn', PROFILE.linkedin, LINKEDIN_URL],
+  ['GitHub', PROFILE.github, `https://${PROFILE.github}`],
+  ['Location', PROFILE.location],
 ];
 
 type Status = 'idle' | 'sending' | 'sent' | 'error';
 
 const inputClass =
-  'w-full rounded-xl border border-border bg-white/[0.03] px-4 py-3 text-base text-foreground pointer-fine:text-sm placeholder:text-muted-foreground/50 transition-colors focus:border-primary/60 focus:outline-none';
+  'w-full rounded-md border border-border bg-surface px-3.5 py-2.5 text-base text-foreground pointer-fine:text-sm placeholder:text-muted-foreground/60 transition-colors focus:border-primary focus:outline-none focus:ring-2 focus:ring-primary/20';
 
 export default function Contact() {
   const [status, setStatus] = useState<Status>('idle');
@@ -53,49 +53,46 @@ export default function Contact() {
   };
 
   return (
-    <Section id="contact" tone="raised">
+    <Section id="contact" tone="band">
       <SectionHeader
-        eyebrow="Collaboration"
-        title={
-          <>
-            Ready to spark a <span className="font-serif italic text-primary">conversation?</span>
-          </>
-        }
+        eyebrow="Contact"
+        title="Let’s talk."
+        description="Hiring for an engineering role, or curious about one of these projects? Email is the fastest way to reach me."
       />
 
-      <Reveal className="card mx-auto grid max-w-5xl gap-10 p-5 sm:p-8 lg:grid-cols-[2fr_3fr] lg:gap-12 lg:p-12">
+      <Reveal className="grid gap-12 md:grid-cols-[minmax(0,1fr)_minmax(0,1.25fr)] md:gap-16">
         <div>
-          <p className="mb-6 leading-relaxed text-muted-foreground sm:mb-8">
-            I'm always open to discussing new projects, creative ideas, or opportunities to be part of your vision.
-          </p>
-          <ul className="grid gap-5 sm:grid-cols-2 lg:grid-cols-1">
-            {CHANNELS.map(({ label, value, href, icon: Icon }) => (
-              <li key={label} className="flex items-center gap-4">
-                <span className="rounded-xl bg-white/5 p-3 text-primary">
-                  <Icon size={18} aria-hidden />
-                </span>
-                <div className="min-w-0">
-                  <p className="text-[11px] font-semibold uppercase tracking-widest text-muted-foreground">{label}</p>
+          <ButtonLink href={`mailto:${PROFILE.email}`} size="lg" className="max-w-full">
+            <Mail size={16} aria-hidden />
+            <span className="truncate">{PROFILE.email}</span>
+          </ButtonLink>
+
+          <dl className="mt-8 space-y-2 text-sm">
+            {CHANNELS.map(([label, value, href]) => (
+              <div key={label} className="grid grid-cols-[6.5rem_minmax(0,1fr)] items-center gap-4">
+                <dt className="eyebrow text-[11px]">{label}</dt>
+                <dd className="min-w-0">
                   {href ? (
-                    <a href={href} target="_blank" rel="noreferrer" className="inline-block py-1.5 font-medium [overflow-wrap:anywhere] hover:text-primary">
-                      {value}
+                    <a href={href} target="_blank" rel="noreferrer" className="group inline-flex min-h-8 max-w-full items-center gap-1 transition-colors hover:text-primary">
+                      <span className="truncate">{value}</span>
+                      <ArrowUpRight size={13} aria-hidden className="shrink-0 text-muted-foreground group-hover:text-primary" />
                     </a>
                   ) : (
-                    <p className="font-medium">{value}</p>
+                    value
                   )}
-                </div>
-              </li>
+                </dd>
+              </div>
             ))}
-          </ul>
+          </dl>
         </div>
 
-        <form onSubmit={handleSubmit} className="@container space-y-5">
-          <div className="grid gap-5 @md:grid-cols-2">
+        <form onSubmit={handleSubmit} className="@container space-y-4">
+          <div className="grid gap-4 @md:grid-cols-2">
             {FIELDS.map((field) => (
-              <div key={field.name} className={cn('space-y-2', field.name === 'subject' && '@md:col-span-2')}>
-                <label htmlFor={`contact-${field.name}`} className="text-xs font-semibold uppercase tracking-widest text-muted-foreground">
+              <div key={field.name} className={cn('space-y-1.5', field.name === 'subject' && '@md:col-span-2')}>
+                <label htmlFor={`contact-${field.name}`} className="text-sm font-medium">
                   {field.label}
-                  {field.required && <span className="text-primary"> *</span>}
+                  {!field.required && <span className="font-normal text-muted-foreground"> (optional)</span>}
                 </label>
                 <input
                   id={`contact-${field.name}`}
@@ -104,46 +101,41 @@ export default function Contact() {
                   required={field.required}
                   placeholder={field.placeholder}
                   autoComplete={field.autoComplete}
-                  className={cn(inputClass, 'h-12')}
+                  className={inputClass}
                 />
               </div>
             ))}
           </div>
-          <div className="space-y-2">
-            <label htmlFor="contact-message" className="text-xs font-semibold uppercase tracking-widest text-muted-foreground">
-              Message<span className="text-primary"> *</span>
+          <div className="space-y-1.5">
+            <label htmlFor="contact-message" className="text-sm font-medium">
+              Message
             </label>
-            <textarea
-              id="contact-message"
-              name="message"
-              required
-              rows={5}
-              placeholder="Tell me about your project…"
-              className={cn(inputClass, 'resize-none')}
-            />
+            <textarea id="contact-message" name="message" required rows={5} placeholder="What would you like to talk about?" className={cn(inputClass, 'resize-none')} />
           </div>
 
-          <Button type="submit" size="lg" className="w-full" disabled={status === 'sending'}>
-            {status === 'sending' ? 'Sending…' : 'Send message'}
-            <Send size={16} aria-hidden />
-          </Button>
+          <div className="flex flex-wrap items-center gap-4">
+            <Button type="submit" variant="ghost" size="lg" disabled={status === 'sending'}>
+              {status === 'sending' ? 'Sending…' : 'Send message'}
+              <Send size={15} aria-hidden />
+            </Button>
 
-          <p role="status" aria-live="polite" className="min-h-6 text-center text-sm">
-            {status === 'sent' && (
-              <span className="inline-flex items-center gap-2 text-emerald-400">
-                <CheckCircle2 size={16} aria-hidden /> Thanks! Your message was sent.
-              </span>
-            )}
-            {status === 'error' && (
-              <span className="text-red-400">
-                Couldn't send right now — please email me at{' '}
-                <a href={`mailto:${PROFILE.email}`} className="underline">
-                  {PROFILE.email}
-                </a>
-                .
-              </span>
-            )}
-          </p>
+            <p role="status" aria-live="polite" className="text-sm">
+              {status === 'sent' && (
+                <span className="inline-flex items-center gap-2 text-emerald-700 dark:text-emerald-400">
+                  <CheckCircle2 size={16} aria-hidden /> Thanks, your message was sent.
+                </span>
+              )}
+              {status === 'error' && (
+                <span className="text-red-700 dark:text-red-400">
+                  Couldn’t send right now. Please email{' '}
+                  <a href={`mailto:${PROFILE.email}`} className="underline">
+                    {PROFILE.email}
+                  </a>
+                  .
+                </span>
+              )}
+            </p>
+          </div>
         </form>
       </Reveal>
     </Section>

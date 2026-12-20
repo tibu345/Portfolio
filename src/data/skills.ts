@@ -2,7 +2,7 @@ import { Brain, Code2, Cpu, Database, Wrench } from 'lucide-react';
 import type { Language, SkillGroup, WorkingStyle } from '@/types';
 
 export const SKILL_GROUPS: SkillGroup[] = [
-  { category: 'Programming', icon: Code2, skills: ['Python', 'C++', 'Java', 'C', 'TypeScript'] },
+  { category: 'Programming', icon: Code2, skills: ['Python', 'C++', 'Java', 'TypeScript'] },
   { category: 'AI & ML', icon: Brain, skills: ['Machine Learning', 'Deep Learning', 'PyTorch', 'Computer Vision', 'YOLO', 'Feature Engineering', 'LLMs & RAG'] },
   { category: 'Data', icon: Database, skills: ['SQL', 'MySQL', 'NumPy', 'OpenCV', 'EDA'] },
   { category: 'Systems & Hardware', icon: Cpu, skills: ['Linux', 'Bash', 'VHDL', 'Verilog', 'MATLAB', 'LTE / Networking'] },

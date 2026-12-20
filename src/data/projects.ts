@@ -1,7 +1,8 @@
-import { HeartPulse, ScanSearch } from 'lucide-react';
 import type { Project, ProjectCategory } from '@/types';
 
+import cardiomegalyImg from '@/assets/cardiomegaly.png?cover';
 import cedarsImg from '@/assets/cedars.png?cover';
+import distortionImg from '@/assets/invisible-distortion.png?cover';
 import docucaptionImg from '@/assets/Docucaption.png?cover';
 import istidlalImg from '@/assets/istidlal-v2.png?cover';
 import kernelImg from '@/assets/kernel.png?cover';
@@ -26,7 +27,7 @@ export const FEATURED_PROJECTS: Project[] = [
       'An image-forensics ensemble that classifies 10 kinds of distortion, combining ConvNeXt-Tiny/Small with color-histogram features and LightGBM.',
     category: 'ml',
     tags: ['ConvNeXt', 'LightGBM', 'Computer Vision', 'Deep Learning', 'Google Colab'],
-    icon: ScanSearch,
+    image: distortionImg,
     pipeline: ['Image pairs', 'ConvNeXt-Tiny/Small', 'Color histograms', 'LightGBM ensemble'],
     highlights: [
       'Ensemble of ConvNeXt-Tiny/Small, color-histogram features, and LightGBM',
@@ -43,7 +44,8 @@ export const FEATURED_PROJECTS: Project[] = [
       'Adapting an adult-pretrained DenseNet-121 to 6,660 pediatric chest X-rays from 2,185 patients, and analysing how age and site domain shift affect cardiomegaly detection.',
     category: 'ml',
     tags: ['PyTorch', 'TorchXRayVision', 'DenseNet-121', 'Medical Imaging', 'Deep Learning'],
-    icon: HeartPulse,
+    // Illustration, not study data.
+    image: cardiomegalyImg,
     pipeline: ['Pediatric chest X-rays', 'DenseNet-121 adaptation', 'CTR feature fusion', 'Grad-CAM & SHAP'],
     highlights: [
       'Compared age-aware routing, threshold adjustment, and classifier-only, partial, and full fine-tuning',

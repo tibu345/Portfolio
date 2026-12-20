@@ -20,8 +20,14 @@ export default function BrowserFrame({ project, eager }: { project: Project; eag
             className="size-full object-cover object-top opacity-90 saturate-[0.8] transition duration-500 group-hover:opacity-100 group-hover:saturate-100"
           />
         ) : (
-          <div aria-hidden className="flex size-full items-center justify-center text-muted-foreground">
-            <Icon size={36} strokeWidth={1.25} />
+          // No screenshot (research, competitions): a typographic cover on engineering paper instead.
+          <div aria-hidden className="relative flex size-full flex-col justify-between p-6 sm:p-8">
+            <div className="bg-grid absolute inset-0 opacity-80" />
+            <Icon size={44} strokeWidth={1.25} className="relative text-primary transition-transform duration-500 group-hover:scale-105" />
+            <div className="relative">
+              <p className="eyebrow text-[10px] sm:text-[11px]">{project.tags.slice(0, 3).join(' · ')}</p>
+              <p className="mt-2 max-w-[22ch] text-xl font-semibold leading-tight tracking-tight text-balance text-foreground/90 sm:text-2xl">{project.title}</p>
+            </div>
           </div>
         )}
       </div>

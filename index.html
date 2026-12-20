@@ -6,15 +6,15 @@
     <title>Sami Harb — Computer Engineer</title>
     <meta name="description" content="Sami Harb is a computer engineer focused on AI software engineering, backend development, and machine learning. Senior at the Lebanese American University, graduating Fall 2026." />
     <link rel="canonical" href="https://tibu345.github.io/Portfolio/" />
-    <meta name="theme-color" content="#0e0f11" />
-    <!-- Dark unless the visitor chose light; applied before first paint so the page never flashes. -->
+    <meta name="theme-color" content="#f3eee3" />
+    <!-- Light unless the visitor chose dark; applied before first paint so the page never flashes. -->
     <script>
       (function () {
         var theme;
         try { theme = localStorage.getItem('theme'); } catch (e) {}
-        if (theme !== 'light') theme = 'dark';
+        if (theme !== 'dark') theme = 'light';
         document.documentElement.dataset.theme = theme;
-        if (theme === 'light') document.querySelector('meta[name="theme-color"]').setAttribute('content', '#f3eee3');
+        if (theme === 'dark') document.querySelector('meta[name="theme-color"]').setAttribute('content', '#0e0f11');
       })();
     </script>
     <link rel="icon" type="image/svg+xml" href="%BASE_URL%favicon.svg" />

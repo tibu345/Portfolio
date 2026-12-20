@@ -8,9 +8,9 @@ const THEME_COLOR: Record<Theme, string> = { dark: '#0e0f11', light: '#f3eee3' }
 
 const listeners = new Set<() => void>();
 
-/** The theme in effect: dark unless the visitor picked light. index.html sets it before first paint. */
+/** The theme in effect: light unless the visitor picked dark. index.html sets it before first paint. */
 export function getTheme(): Theme {
-  return document.documentElement.dataset.theme === 'light' ? 'light' : 'dark';
+  return document.documentElement.dataset.theme === 'dark' ? 'dark' : 'light';
 }
 
 function apply(theme: Theme) {
@@ -34,5 +34,5 @@ export function subscribeTheme(notify: () => void): () => void {
 }
 
 export function useTheme(): Theme {
-  return useSyncExternalStore(subscribeTheme, getTheme, () => 'dark');
+  return useSyncExternalStore(subscribeTheme, getTheme, () => 'light');
 }

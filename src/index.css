@@ -35,8 +35,23 @@
   --shadow-glow: 0 0 0 1px var(--accent-ring), 0 8px 28px -12px var(--accent-ring);
 }
 
-/* Dark is the default for everyone; light only when the visitor picks it (script in index.html). */
+/* Light is the default: warm beige paper rather than white, with brown-black ink (script in index.html). */
 :root,
+:root[data-theme="light"] {
+  color-scheme: light;
+  --bg: oklch(0.955 0.018 85);
+  --surface: oklch(0.975 0.013 85);
+  --surface-2: oklch(0.93 0.022 82);
+  --fg: oklch(0.25 0.018 60);
+  --muted: oklch(0.47 0.022 60);
+  --line: oklch(0.3 0.03 60 / 0.15);
+  --accent: oklch(0.5 0.09 200);
+  --accent-fg: oklch(0.98 0.01 85);
+  --accent-ring: oklch(0.5 0.09 200 / 0.3);
+  --grid-dot: oklch(0.3 0.03 60 / 0.13);
+}
+
+/* Dark: chosen with the toggle in the header. */
 :root[data-theme="dark"] {
   color-scheme: dark;
   --bg: oklch(0.155 0.004 260);
@@ -51,20 +66,6 @@
   --grid-dot: oklch(1 0 0 / 0.08);
 }
 
-/* Light: warm beige paper rather than white, with brown-black ink. */
-:root[data-theme="light"] {
-  color-scheme: light;
-  --bg: oklch(0.955 0.018 85);
-  --surface: oklch(0.975 0.013 85);
-  --surface-2: oklch(0.93 0.022 82);
-  --fg: oklch(0.25 0.018 60);
-  --muted: oklch(0.47 0.022 60);
-  --line: oklch(0.3 0.03 60 / 0.15);
-  --accent: oklch(0.5 0.09 200);
-  --accent-fg: oklch(0.98 0.01 85);
-  --accent-ring: oklch(0.5 0.09 200 / 0.3);
-  --grid-dot: oklch(0.3 0.03 60 / 0.13);
-}
 
 @layer base {
   * {

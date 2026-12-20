@@ -1,3 +1,4 @@
+import { HeartPulse, ScanSearch } from 'lucide-react';
 import type { Project, ProjectCategory } from '@/types';
 
 import cedarsImg from '@/assets/cedars.png?cover';
@@ -18,6 +19,38 @@ export const PROJECT_CATEGORIES: { id: ProjectCategory; label: string }[] = [
  * (e.g. detection accuracy, documents processed, time saved). Add real numbers only.
  */
 export const FEATURED_PROJECTS: Project[] = [
+  {
+    title: 'The Invisible Distortion Challenge',
+    tagline: 'Deep learning hackathon, 2026: a 10-class image-forensics ensemble.',
+    description:
+      'An image-forensics ensemble that classifies 10 kinds of distortion, combining ConvNeXt-Tiny/Small with color-histogram features and LightGBM.',
+    category: 'ml',
+    tags: ['ConvNeXt', 'LightGBM', 'Computer Vision', 'Deep Learning', 'Google Colab'],
+    icon: ScanSearch,
+    pipeline: ['Image pairs', 'ConvNeXt-Tiny/Small', 'Color histograms', 'LightGBM ensemble'],
+    highlights: [
+      'Ensemble of ConvNeXt-Tiny/Small, color-histogram features, and LightGBM',
+      'Trained on Google Colab (NVIDIA T4) with pair-grouped, out-of-fold cross-validation to prevent data leakage',
+      '0.9955 validation macro-F1: 4 errors across 880 images',
+    ],
+    // TODO(sami): add the competition link as `demo` (or the repo as `github`).
+    impact: '0.9955 validation macro-F1 (4 errors across 880 images) and a 1.00000 public-leaderboard score.',
+  },
+  {
+    title: 'Reducing Age Bias in Pediatric Cardiomegaly Detection',
+    tagline: 'Research paper, 2026: a multi-source evaluation, with 3 colleagues.',
+    description:
+      'Adapting an adult-pretrained DenseNet-121 to 6,660 pediatric chest X-rays from 2,185 patients, and analysing how age and site domain shift affect cardiomegaly detection.',
+    category: 'ml',
+    tags: ['PyTorch', 'TorchXRayVision', 'DenseNet-121', 'Medical Imaging', 'Deep Learning'],
+    icon: HeartPulse,
+    pipeline: ['Pediatric chest X-rays', 'DenseNet-121 adaptation', 'CTR feature fusion', 'Grad-CAM & SHAP'],
+    highlights: [
+      'Compared age-aware routing, threshold adjustment, and classifier-only, partial, and full fine-tuning',
+      'Fused image features with cardiothoracic-ratio (CTR) features, using PyTorch and TorchXRayVision',
+      '5-fold patient-disjoint evaluation, bootstrapping, Grad-CAM, and SHAP to analyse site and age shift',
+    ],
+  },
   {
     title: 'Smart Waste Monitoring System',
     tagline: 'Computer vision that checks whether municipal waste was actually collected.',

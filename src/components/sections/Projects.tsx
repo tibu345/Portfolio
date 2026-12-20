@@ -54,7 +54,7 @@ export default function Projects() {
       <SectionHeader
         eyebrow="Work"
         title="Selected projects"
-        description="Three I would walk you through in an interview, then the rest."
+        description="Research, competitions, and builds I would walk you through in an interview, then the rest."
       />
 
       {skill && (
